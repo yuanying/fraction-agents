@@ -6,7 +6,7 @@ LLM Wiki を読み、変更を PR で出すエージェントの定義（ADR 000
 
 | ファイル | 置き場所 | 中身 |
 |---|---|---|
-| `AGENTS.md` | agentDir（`/agent`） | headless での振る舞い。確認せずに進め、確認の代わりに PR を出す。迷ったら `ask_caller` |
+| `AGENTS.md` | agentDir（`/agent`） | headless での振る舞い。依頼された変更は事前確認せずに PR で出す。迷ったら `ask_caller` |
 | `settings.json` | agentDir | モデル（ChatGPT Plus の経路、`openai-codex` の `gpt-6.1-sol`）と、image に入った Pi パッケージの読み込み |
 | `github-gate.example.json` | agentDir に `github-gate.json` として | GitHub の門番の設定の例。値は架空 |
 | `config.example.json` | `/etc/fraction-agents/config.json` | 汎用ホストの設定の例。URL は架空 |
