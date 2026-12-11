@@ -447,8 +447,17 @@ describe("github-writer: what it does not do", () => {
     }
   });
 
-  it("never puts the token in a response, a log line or the mirror", async () => {
+  it("never puts the token in a response, a log line or the mirror", async (t) => {
     const setup = await setUp();
+    const foregroundGitConfig = join(setup.dir, "gitconfig");
+    writeFileSync(foregroundGitConfig, "[maintenance]\n\tautoDetach = false\n[gc]\n\tautoDetach = false\n");
+    const previousGitConfig = process.env.GIT_CONFIG_GLOBAL;
+    t.after(() => {
+      if (previousGitConfig === undefined) delete process.env.GIT_CONFIG_GLOBAL;
+      else process.env.GIT_CONFIG_GLOBAL = previousGitConfig;
+    });
+    process.env.GIT_CONFIG_GLOBAL = foregroundGitConfig;
+
     const cwd = await agentClone(setup, setup.infra);
     commit(cwd, { "security/vex/a.openvex.json": "{}\n" }, "vex");
     await pullRequestWorkspace(setup.config, setup.client, cwd, { title: "VEX" });
